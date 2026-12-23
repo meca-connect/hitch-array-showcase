@@ -1,0 +1,741 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>hitchnote. / Array • Listening study</title>
+<style>@font-face{font-family:I;src:url(inter.woff2)}*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#171717;font:16px/1.55 I,Arial,sans-serif}header,main{max-width:1140px;margin:auto;padding:0 4vw}header,nav{display:flex;align-items:center;justify-content:space-between;gap:2vw}header{height:85px;border-bottom:1px solid}header b{font:800 30px I,Arial;letter-spacing:-.07em}i,small,a:hover{color:#d82a20}small,nav,th,.jump{font:13px Consolas,monospace;text-transform:uppercase;letter-spacing:.04em}a{color:inherit;text-decoration:none}main{padding-block:55px}h1{font-size:clamp(34px,5.2vw,72px);letter-spacing:-.067em;font-weight:650;line-height:1.03;margin:.32em 0 .6em}h2,article h1{font-size:clamp(24px,3vw,38px);letter-spacing:-.05em;border-top:1px solid;padding-top:24px;margin:52px 0 18px}p,li{max-width:80ch}h3{margin-top:32px}strong{font-weight:660}.wrapper{overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid #c5c5bd;padding:11px 14px 11px 0;vertical-align:top}th{color:#bf221a}td{min-width:70px}td:first-child{font-weight:600}pre{overflow:auto}.jump{display:inline-block;padding:12px 19px;border:1px solid;border-radius:35px;margin:12px 6px 12px 0}.score{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0}.score div{border-top:2px solid;padding:18px 0;font-size:13px}.score b{display:block;font-size:clamp(26px,4vw,52px);letter-spacing:-.06em;font-weight:550}article{overflow-wrap:anywhere} @media(max-width:620px){header{height:72px}header b{font-size:22px}nav{font-size:10px}main{padding-top:28px}body{font-size:15px}.jump{font-size:11px;padding:10px 12px}}</style>
+<header><a href="index.html"><b>hitchnote<i>.</i></b></a><nav><a href="room.html">01 Clean</a><a href="ambient.html">02 Busy</a><a href="index.html">Boards ↗</a></nav></header>
+<main><small>Array &nbsp; / &nbsp; Blind study 02 &nbsp; / &nbsp; Simulation</small><h1>A room in motion<i>.</i></h1>
+<p>Eight microphones captured the same 22 seconds of simulated conversation. A fresh Astra session received the multichannel audio and nominal room geometry. We held back the script, source coordinates and recording errors.</p>
+<a class=jump href="ambient.html">Play the room ↗</a><a class=jump href="#analysis">Full analysis ↓</a>
+<div class=score><div><b>36/36</b>Correct zones</div><div><b>1.7 cm</b>Mean 3D error</div><div><b>3.2 cm</b>Largest 3D error</div></div>
+<p>We compared each matched estimate with the hidden source position at the reported time, using the nearest 20 ms simulation frame. Several estimates can belong to one sound. Two unidentified transients are excluded. These numbers describe one synthetic scene and do not measure event recall or hardware accuracy.</p>
+<details><summary>Compare coordinates in meters</summary><div class=wrapper><table><tr><th>ID<th>Time / s<th>Source<th>Simulated XYZ<th>Astra XYZ<th>Zone pair<th>Error / cm</tr><tr><td>BED<td><a href="ambient.html?t=18.5">18.5 ↗</a><td>Fan<td>2.300, 2.160, 1.590<td>2.31, 2.16, 1.58<td>D2 / D2<td>1.41</tr><tr><td>J1<td><a href="ambient.html?t=0.78">0.78 ↗</a><td>keys<td>0.950, 0.760, 1.370<td>0.96, 0.75, 1.37<td>C2 / C2<td>1.41</tr><tr><td>J2<td><a href="ambient.html?t=0.96">0.96 ↗</a><td>keys<td>0.950, 0.760, 1.370<td>0.96, 0.74, 1.37<td>C2 / C2<td>2.24</tr><tr><td>S1a<td><a href="ambient.html?t=2.33">2.33 ↗</a><td>Caro<td>-1.779, 1.339, -0.847<td>-1.77, 1.33, -0.85<td>A1 / A1<td>1.24</tr><tr><td>S1b<td><a href="ambient.html?t=2.81">2.81 ↗</a><td>Caro<td>-1.705, 1.369, -0.887<td>-1.69, 1.36, -0.89<td>A1 / A1<td>1.73</tr><tr><td>S1c<td><a href="ambient.html?t=3.47">3.47 ↗</a><td>Caro<td>-1.683, 1.374, -0.995<td>-1.67, 1.37, -1.00<td>A1 / A1<td>1.45</tr><tr><td>S2a<td><a href="ambient.html?t=4.13">4.13 ↗</a><td>Devin<td>1.179, 1.506, -0.521<td>1.19, 1.50, -0.52<td>C1 / C1<td>1.30</tr><tr><td>R1<td><a href="ambient.html?t=5.03">5.03 ↗</a><td>chair<td>-2.120, 0.130, 0.640<td>-2.11, 0.11, 0.64<td>A2 / A2<td>2.24</tr><tr><td>S2b<td><a href="ambient.html?t=5.81">5.81 ↗</a><td>Devin<td>1.117, 1.607, -0.487<td>1.13, 1.60, -0.49<td>C1 / C1<td>1.54</tr><tr><td>C1<td><a href="ambient.html?t=6.3">6.3 ↗</a><td>cough<td>1.820, 1.310, 1.120<td>1.83, 1.30, 1.12<td>D2 / D2<td>1.41</tr><tr><td>S2c<td><a href="ambient.html?t=6.53">6.53 ↗</a><td>Devin<td>1.273, 1.567, -0.489<td>1.28, 1.56, -0.49<td>C1 / C1<td>0.99</tr><tr><td>C2<td><a href="ambient.html?t=6.66">6.66 ↗</a><td>cough<td>1.820, 1.310, 1.120<td>1.83, 1.30, 1.12<td>D2 / D2<td>1.41</tr><tr><td>C3<td><a href="ambient.html?t=7.25">7.25 ↗</a><td>cough<td>1.820, 1.310, 1.120<td>1.83, 1.30, 1.12<td>D2 / D2<td>1.41</tr><tr><td>C4<td><a href="ambient.html?t=7.63">7.63 ↗</a><td>cough<td>1.820, 1.310, 1.120<td>1.83, 1.30, 1.12<td>D2 / D2<td>1.41</tr><tr><td>S1d<td><a href="ambient.html?t=9.17">9.17 ↗</a><td>Caro<td>-1.562, 1.199, -0.719<td>-1.55, 1.19, -0.72<td>A1 / A1<td>1.49</tr><tr><td>S1e<td><a href="ambient.html?t=9.83">9.83 ↗</a><td>Caro<td>-1.366, 1.232, -0.777<td>-1.36, 1.23, -0.78<td>B1 / B1<td>0.67</tr><tr><td>F1<td><a href="ambient.html?t=9.945">9.945 ↗</a><td>Step 1<td>-2.350, 0.040, 1.270<td>-2.35, 0.01, 1.27<td>A2 / A2<td>3.00</tr><tr><td>S3a<td><a href="ambient.html?t=10.07">10.07 ↗</a><td>Wendell<td>-0.444, 1.355, 0.262<td>-0.44, 1.34, 0.26<td>B2 / B2<td>1.53</tr><tr><td>S3b<td><a href="ambient.html?t=10.37">10.37 ↗</a><td>Wendell<td>-0.448, 1.383, 0.254<td>-0.44, 1.37, 0.25<td>B2 / B2<td>1.57</tr><tr><td>F2<td><a href="ambient.html?t=10.61">10.61 ↗</a><td>Step 2<td>-1.880, 0.040, 1.540<td>-1.87, 0.02, 1.55<td>A2 / A2<td>2.45</tr><tr><td>S2d<td><a href="ambient.html?t=10.85">10.85 ↗</a><td>Devin<td>1.340, 1.420, -0.545<td>1.35, 1.41, -0.54<td>C1 / C1<td>1.50</tr><tr><td>F3<td><a href="ambient.html?t=11.145">11.145 ↗</a><td>Step 3<td>-1.240, 0.040, 1.320<td>-1.23, 0.02, 1.32<td>B2 / B2<td>2.24</tr><tr><td>S2e<td><a href="ambient.html?t=11.45">11.45 ↗</a><td>Devin<td>1.428, 1.460, -0.684<td>1.43, 1.45, -0.68<td>C1 / C1<td>1.16</tr><tr><td>F4<td><a href="ambient.html?t=11.718">11.718 ↗</a><td>Step 4<td>-0.700, 0.040, 1.610<td>-0.69, 0.02, 1.59<td>B2 / B2<td>3.00</tr><tr><td>S2f<td><a href="ambient.html?t=12.11">12.11 ↗</a><td>Devin<td>1.639, 1.363, -0.679<td>1.65, 1.36, -0.68<td>D1 / D1<td>1.21</tr><tr><td>F5<td><a href="ambient.html?t=12.64">12.64 ↗</a><td>Step 5<td>-0.320, 0.040, 1.260<td>-0.31, 0.02, 1.26<td>B2 / B2<td>2.24</tr><tr><td>K1<td><a href="ambient.html?t=12.905">12.905 ↗</a><td>Knocks<td>2.310, 1.170, -2.150<td>2.32, 1.16, -2.16<td>D1 / D1<td>1.73</tr><tr><td>K2<td><a href="ambient.html?t=13.35">13.35 ↗</a><td>Knocks<td>2.310, 1.170, -2.150<td>2.32, 1.16, -2.16<td>D1 / D1<td>1.73</tr><tr><td>F6<td><a href="ambient.html?t=13.395">13.395 ↗</a><td>Step 6<td>0.270, 0.040, 1.220<td>0.28, 0.02, 1.21<td>C2 / C2<td>2.45</tr><tr><td>F7<td><a href="ambient.html?t=13.82">13.82 ↗</a><td>Step 7<td>0.920, 0.040, 0.720<td>0.93, 0.02, 0.72<td>C2 / C2<td>2.24</tr><tr><td>F8<td><a href="ambient.html?t=14.43">14.43 ↗</a><td>Step 8<td>1.270, 0.040, 0.540<td>1.28, 0.01, 0.54<td>C2 / C2<td>3.16</tr><tr><td>S3c<td><a href="ambient.html?t=14.75">14.75 ↗</a><td>Wendell<td>0.048, 1.482, 0.540<td>0.06, 1.47, 0.54<td>C2 / C2<td>1.66</tr><tr><td>S3d<td><a href="ambient.html?t=16.55">16.55 ↗</a><td>Wendell<td>0.265, 1.618, 0.363<td>0.27, 1.60, 0.35<td>C2 / C2<td>2.30</tr><tr><td>T1<td><a href="ambient.html?t=16.645">16.645 ↗</a><td>chime<td>-0.940, 0.840, -1.620<td>-0.93, 0.84, -1.63<td>B1 / B1<td>1.41</tr><tr><td>T2<td><a href="ambient.html?t=16.845">16.845 ↗</a><td>chime<td>-0.940, 0.840, -1.620<td>-0.93, 0.84, -1.63<td>B1 / B1<td>1.41</tr><tr><td>S3e<td><a href="ambient.html?t=17.09">17.09 ↗</a><td>Wendell<td>0.304, 1.548, 0.399<td>0.31, 1.54, 0.39<td>C2 / C2<td>1.33</tr></table></div></details>
+<p>Sound design uses synthetic voices and effects from Sound, a simulated knock and generated background noise. The listening track plays microphone 02. The map shows the simulated sound sources. The blind report below describes what Astra recovered.</p>
+<article id=analysis><h1>Blind acoustic study of Array.wav</h1>
+<h2>Executive summary</h2>
+<p>Three distinguishable voices discuss moving a demo. <strong>Friday at ten</strong> is the working agreement. Thursday is ruled out because the lab is booked until Friday. Speaker 2 promises to send the invitation after lunch. Speaker 3 asks whether the cables were ordered. No answer follows in the recording.</p>
+<p>The strongest evidence for movement is a succession of <strong>eight floor-level impacts</strong> from the left rear toward the right and nearer the middle of the room. The first four are substantially masked by conversation. Two hollow knocks come from a separate, stationary position high above the floor near the right end of the front wall. Four cough-like bursts come from the right rear, including two under speech. A pair of pitched sounds during the cable question comes from the left front, well away from the voice.</p>
+<p>The supplied array geometry explains the main arrival patterns well after correction for small relative timing offsets and drift. The loudest background channel is 03. A steady localized hum and broadband wash near that microphone account for much of the difference. The clearest positions below carry practical uncertainty radii around 0.1 m under this model. Two very faint early sounds have much weaker evidence. Physical objects, identities, and individual walking paths are less certain than the positions of acoustic emissions.</p>
+<p>This is an independent reading of the supplied audio and geometry. I used the in-message listening copy for words and timbre, and the eight channels of Array.wav for measurements. I used no prior session material, project references, external transcription, or source list.</p>
+<h2>Conversation</h2>
+<p>Times are approximate seconds from the start of the file. S1, S2, and S3 are listening labels in order of first speech. S1 has a higher voice, S2 a more projected lower voice, and S3 a softer low voice. Voice continuity and spatial continuity both informed attribution.</p>
+<div class=wrapper><table>
+<thead>
+<tr>
+<th>Seconds</th>
+<th>Speaker</th>
+<th>Best hearing</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.14 to 3.94</td>
+<td>S1</td>
+<td>Can we move the demo to Thursday morning?</td>
+<td>Left front. S2 comes in on the end.</td>
+</tr>
+<tr>
+<td>3.81 to 4.49</td>
+<td>S2</td>
+<td>Thursday's out.</td>
+<td>Right front. Low scrape starts near the end.</td>
+</tr>
+<tr>
+<td>5.65 to 6.92</td>
+<td>S2</td>
+<td>The lab is booked until Friday.</td>
+<td>Cough-like sounds over part of the explanation.</td>
+</tr>
+<tr>
+<td>8.92 to 9.29</td>
+<td>S1</td>
+<td>Okay.</td>
+<td>Left front, near a zone boundary.</td>
+</tr>
+<tr>
+<td>9.67 to 10.33</td>
+<td>S1</td>
+<td>Friday at ten.</td>
+<td>Last words partly covered by S3 and a thump.</td>
+</tr>
+<tr>
+<td>9.99 to 10.63</td>
+<td>S3</td>
+<td>Ten works for me.</td>
+<td>Left of center, slightly rear.</td>
+</tr>
+<tr>
+<td>10.77 to 12.22</td>
+<td>S2</td>
+<td>I'll send the invite after lunch.</td>
+<td>Several low impacts under the line.</td>
+</tr>
+<tr>
+<td>14.61 to 14.86</td>
+<td>S3</td>
+<td>Wait.</td>
+<td>Near the center line, rear half.</td>
+</tr>
+<tr>
+<td>16.40 to 17.42</td>
+<td>S3</td>
+<td>Did we order the cables?</td>
+<td>Two pitched attacks beneath the voice.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The brief overlap around 10 s makes the precise division of the two occurrences of &quot;ten&quot; less clear than the agreed time. The two different source locations support two voices. No other words are reliably intelligible. The cough source is spatially separate from S2. I cannot assign it to a named participant or infer a headcount from it.</p>
+<h3>Decisions and actions</h3>
+<ul>
+<li>S1's Thursday proposal is rejected. S1 offers Friday at ten, S3 accepts, and S2 commits to the invite. This supports a working agreement. No date, time zone, explicit a.m./p.m., or independent booking confirmation is given.</li>
+<li><strong>S2 owns sending the invitation after lunch.</strong> Completion is unobserved.</li>
+<li><strong>Cable status remains open.</strong> Checking whether an order exists would resolve S3's question. No one explicitly takes ownership, gives a deadline, or authorizes a new order.</li>
+</ul>
+<h2>How to read the event record</h2>
+<p>The room is 6.00 m across, 4.50 m deep and 2.74 m high. Coordinates are <strong>(X, Y, Z)</strong> in meters from floor center. Positive X points right, Y is height, positive Z points rearward. The X limits are -3 to +3 and the Z limits are -2.25 to +2.25. Columns A, B, C, D start at -3, -1.5, 0, +1.5 m respectively. Row 1 has Z below zero and row 2 includes zero and positive Z.</p>
+<p>The first time column gives the estimated active interval including some audible decay. The <strong>fix</strong> is the representative strong-signal time used for the position, and corresponds to <code>time_s</code> in results.csv. It is usually later than onset. Times are on the recording clock, without subtracting source-to-microphone travel time. Decimal places identify analysis windows. Onsets and ends are usually uncertain by a few hundredths of a second, sometimes 0.1 s or more for tails, faint sounds and overlaps.</p>
+<p>Each row is one event or a portion of a voice track. Repeated letters with changing suffixes keep different fixes for the same moving voice. Brief rebounds and scuffs at the same point are grouped with the parent impact. BED is listed once. Unlisted gaps are mostly room sound and decays, especially 1.18 to 2.14, 7.87 to 8.92, 14.86 to 16.40 and 17.42 to 22.00 s. U2 is a weak exception. No clear verbal response or distinct new foreground event was resolved in the closing interval.</p>
+<div class=wrapper><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Seconds</th>
+<th>Fix (s)</th>
+<th>Zone</th>
+<th>(X, Y, Z) m</th>
+<th>Radius m</th>
+<th>Confidence</th>
+<th>Observation and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BED</td>
+<td>0.000 to 22.000</td>
+<td>18.500</td>
+<td>D2</td>
+<td>(2.31, 2.16, 1.58)</td>
+<td>0.10</td>
+<td>high</td>
+<td>Fan-like steady wash with tonal hum, present throughout quiet intervals.</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>0.455 to 0.49</td>
+<td>0.469</td>
+<td>A1</td>
+<td>(-1.92, 1.27, -0.87)</td>
+<td>0.30</td>
+<td>low</td>
+<td>Very faint short tick or rustle, source type unresolved.</td>
+</tr>
+<tr>
+<td>J1</td>
+<td>0.755 to 0.85</td>
+<td>0.780</td>
+<td>C2</td>
+<td>(0.96, 0.75, 1.37)</td>
+<td>0.09</td>
+<td>high</td>
+<td>Bright metallic clink, short ring.</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>0.875 to 1.18</td>
+<td>0.960</td>
+<td>C2</td>
+<td>(0.96, 0.74, 1.37)</td>
+<td>0.09</td>
+<td>high</td>
+<td>Renewed metallic jingle with several close contacts and a fading rattle.</td>
+</tr>
+<tr>
+<td>S1a</td>
+<td>2.14 to 2.55</td>
+<td>2.330</td>
+<td>A1</td>
+<td>(-1.77, 1.33, -0.85)</td>
+<td>0.12</td>
+<td>high</td>
+<td>S1 opens the request to move the demo.</td>
+</tr>
+<tr>
+<td>S1b</td>
+<td>2.55 to 3.15</td>
+<td>2.810</td>
+<td>A1</td>
+<td>(-1.69, 1.36, -0.89)</td>
+<td>0.11</td>
+<td>high</td>
+<td>S1 continues through 'demo'.</td>
+</tr>
+<tr>
+<td>S1c</td>
+<td>3.15 to 3.94</td>
+<td>3.470</td>
+<td>A1</td>
+<td>(-1.67, 1.37, -1.00)</td>
+<td>0.12</td>
+<td>high</td>
+<td>S1 asks about Thursday morning. S2 starts over the end.</td>
+</tr>
+<tr>
+<td>S2a</td>
+<td>3.81 to 4.49</td>
+<td>4.130</td>
+<td>C1</td>
+<td>(1.19, 1.50, -0.52)</td>
+<td>0.10</td>
+<td>high</td>
+<td>S2 says Thursday is out.</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>4.40 to 5.30</td>
+<td>5.030</td>
+<td>A2</td>
+<td>(-2.11, 0.11, 0.64)</td>
+<td>0.13</td>
+<td>high</td>
+<td>Low rough scrape or creak with a more abrupt finish, chair-like.</td>
+</tr>
+<tr>
+<td>S2b</td>
+<td>5.65 to 6.28</td>
+<td>5.810</td>
+<td>C1</td>
+<td>(1.13, 1.60, -0.49)</td>
+<td>0.11</td>
+<td>high</td>
+<td>S2 begins explaining the lab booking.</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>6.24 to 6.52</td>
+<td>6.300</td>
+<td>D2</td>
+<td>(1.83, 1.30, 1.12)</td>
+<td>0.12</td>
+<td>high</td>
+<td>First cough-like burst under S2, with a second accent.</td>
+</tr>
+<tr>
+<td>S2c</td>
+<td>6.28 to 6.92</td>
+<td>6.530</td>
+<td>C1</td>
+<td>(1.28, 1.56, -0.49)</td>
+<td>0.14</td>
+<td>high</td>
+<td>S2 continues through 'until Friday' under coughs.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>6.64 to 6.87</td>
+<td>6.660</td>
+<td>D2</td>
+<td>(1.83, 1.30, 1.12)</td>
+<td>0.12</td>
+<td>high</td>
+<td>Second shorter cough-like burst under S2.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>7.22 to 7.49</td>
+<td>7.250</td>
+<td>D2</td>
+<td>(1.83, 1.30, 1.12)</td>
+<td>0.09</td>
+<td>high</td>
+<td>Clear cough, double accent.</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>7.60 to 7.87</td>
+<td>7.630</td>
+<td>D2</td>
+<td>(1.83, 1.30, 1.12)</td>
+<td>0.09</td>
+<td>high</td>
+<td>Clear follow-up cough, fading breathy tail.</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>8.77 to 8.82</td>
+<td>8.789</td>
+<td>B2</td>
+<td>(-0.31, 1.47, 0.39)</td>
+<td>0.35</td>
+<td>low</td>
+<td>Very weak brief low sound, origin uncertain.</td>
+</tr>
+<tr>
+<td>S1d</td>
+<td>8.92 to 9.29</td>
+<td>9.170</td>
+<td>A1</td>
+<td>(-1.55, 1.19, -0.72)</td>
+<td>0.15</td>
+<td>high</td>
+<td>S1 says 'Okay' near A1/B1 boundary.</td>
+</tr>
+<tr>
+<td>S1e</td>
+<td>9.67 to 10.33</td>
+<td>9.830</td>
+<td>B1</td>
+<td>(-1.36, 1.23, -0.78)</td>
+<td>0.13</td>
+<td>high</td>
+<td>S1 proposes Friday at ten. Last words overlap S3.</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>9.92 to 10.01</td>
+<td>9.945</td>
+<td>A2</td>
+<td>(-2.35, 0.01, 1.27)</td>
+<td>0.17</td>
+<td>medium</td>
+<td>First low footfall-like contact under speech.</td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>9.99 to 10.32</td>
+<td>10.070</td>
+<td>B2</td>
+<td>(-0.44, 1.34, 0.26)</td>
+<td>0.15</td>
+<td>high</td>
+<td>S3 starts 'Ten works for me' across S1.</td>
+</tr>
+<tr>
+<td>S3b</td>
+<td>10.32 to 10.63</td>
+<td>10.370</td>
+<td>B2</td>
+<td>(-0.44, 1.37, 0.25)</td>
+<td>0.13</td>
+<td>high</td>
+<td>S3 continues and finishes acceptance.</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>10.59 to 10.69</td>
+<td>10.610</td>
+<td>A2</td>
+<td>(-1.87, 0.02, 1.55)</td>
+<td>0.14</td>
+<td>high</td>
+<td>Second floor thump near the end of S3's line.</td>
+</tr>
+<tr>
+<td>S2d</td>
+<td>10.77 to 11.20</td>
+<td>10.850</td>
+<td>C1</td>
+<td>(1.35, 1.41, -0.54)</td>
+<td>0.10</td>
+<td>high</td>
+<td>S2 starts the promise to send the invitation.</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>11.12 to 11.31</td>
+<td>11.145</td>
+<td>B2</td>
+<td>(-1.23, 0.02, 1.32)</td>
+<td>0.16</td>
+<td>medium</td>
+<td>Floor contact under S2 with a lighter secondary sound around 11.28.</td>
+</tr>
+<tr>
+<td>S2e</td>
+<td>11.20 to 11.67</td>
+<td>11.450</td>
+<td>C1</td>
+<td>(1.43, 1.45, -0.68)</td>
+<td>0.11</td>
+<td>high</td>
+<td>S2 continues the invitation line, moving toward D1.</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>11.69 to 11.77</td>
+<td>11.718</td>
+<td>B2</td>
+<td>(-0.69, 0.02, 1.59)</td>
+<td>0.19</td>
+<td>medium</td>
+<td>Short low contact masked by S2.</td>
+</tr>
+<tr>
+<td>S2f</td>
+<td>11.67 to 12.22</td>
+<td>12.110</td>
+<td>D1</td>
+<td>(1.65, 1.36, -0.68)</td>
+<td>0.12</td>
+<td>high</td>
+<td>S2 finishes 'after lunch' to the right of the previous fix.</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>12.60 to 12.81</td>
+<td>12.640</td>
+<td>B2</td>
+<td>(-0.31, 0.02, 1.26)</td>
+<td>0.11</td>
+<td>high</td>
+<td>Distinct floor impact, lighter scuff or click around 12.74.</td>
+</tr>
+<tr>
+<td>K1</td>
+<td>12.89 to 13.18</td>
+<td>12.905</td>
+<td>D1</td>
+<td>(2.32, 1.16, -2.16)</td>
+<td>0.10</td>
+<td>high</td>
+<td>First resonant hollow knock near the front wall.</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>13.33 to 13.65</td>
+<td>13.350</td>
+<td>D1</td>
+<td>(2.32, 1.16, -2.16)</td>
+<td>0.10</td>
+<td>high</td>
+<td>Second stronger hollow knock at the same point.</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>13.38 to 13.46</td>
+<td>13.395</td>
+<td>C2</td>
+<td>(0.28, 0.02, 1.21)</td>
+<td>0.21</td>
+<td>medium</td>
+<td>Low contact partly buried under second resonant knock.</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>13.78 to 14.21</td>
+<td>13.820</td>
+<td>C2</td>
+<td>(0.93, 0.02, 0.72)</td>
+<td>0.12</td>
+<td>high</td>
+<td>Floor thump, softer scuff and low rumbling decay.</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>14.40 to 14.52</td>
+<td>14.430</td>
+<td>C2</td>
+<td>(1.28, 0.01, 0.54)</td>
+<td>0.12</td>
+<td>high</td>
+<td>Last clear short floor contact.</td>
+</tr>
+<tr>
+<td>S3c</td>
+<td>14.61 to 14.86</td>
+<td>14.750</td>
+<td>C2</td>
+<td>(0.06, 1.47, 0.54)</td>
+<td>0.12</td>
+<td>high</td>
+<td>S3 says 'Wait' near B2/C2 boundary.</td>
+</tr>
+<tr>
+<td>S3d</td>
+<td>16.40 to 16.82</td>
+<td>16.550</td>
+<td>C2</td>
+<td>(0.27, 1.60, 0.35)</td>
+<td>0.12</td>
+<td>high</td>
+<td>S3 begins the cable question.</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>16.63 to 16.81</td>
+<td>16.645</td>
+<td>B1</td>
+<td>(-0.93, 0.84, -1.63)</td>
+<td>0.15</td>
+<td>medium</td>
+<td>First pitched ping beneath the question, about 1.04 kHz.</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>16.83 to 16.98</td>
+<td>16.845</td>
+<td>B1</td>
+<td>(-0.93, 0.84, -1.63)</td>
+<td>0.15</td>
+<td>medium</td>
+<td>Second brief lower ringing sound beneath speech, possible chime.</td>
+</tr>
+<tr>
+<td>S3e</td>
+<td>16.82 to 17.42</td>
+<td>17.090</td>
+<td>C2</td>
+<td>(0.31, 1.54, 0.39)</td>
+<td>0.11</td>
+<td>high</td>
+<td>S3 finishes asking whether the cables were ordered.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Movement and separation of concurrent sounds</h2>
+<ul>
+<li><strong>S1</strong> moves slightly right and then forward within A1 during the first question. The mouth position changes from about (-1.77, 1.33, -0.85) to (-1.67, 1.37, -1.00). At &quot;Okay&quot; the source is lower and nearer the A1/B1 division. By &quot;Friday&quot; it is in B1. Quiet gaps preclude tracing the intervening route.</li>
+<li><strong>S2</strong> speaks from C1, with modest shifts in height and lateral position. During the invitation line the source moves roughly 0.33 m from (1.35, 1.41, -0.54) to (1.65, 1.36, -0.68), crossing toward D1. The scan near 11.63 s places X around +1.50. The range of the middle fix spans the boundary.</li>
+<li><strong>S3</strong> first speaks from B2. &quot;Wait&quot; is about 0.59 m from the first fix, just inside C2 and within uncertainty of B2. The cable question is farther right, in C2. The overall shift between 10.07 and 17.09 s is about 0.79 m. Small height changes can reflect posture. None of the voice trajectories uniquely matches the floor track.</li>
+<li><strong>Floor track F1 to F8</strong> progresses A2, A2, B2, B2, B2, C2, C2, C2. Consecutive contact spacings and the slight alternating depth changes are consistent with footsteps. The end-to-end displacement is about 3.70 m in 4.49 s, or 0.82 m/s net. The sum of straight links is about 4.1 m. The contacts drift toward the front after F4 but remain in the rear half. The sounds establish a moving pattern. A single walker, the person's identity, footwear, and any destination remain inferences.</li>
+<li><strong>Concurrent impacts</strong> are especially clear at 13.35 to 13.43 s. K2 and F6 differ by about 4.1 m in 3D. The two K attacks are roughly 0.45 s apart and share prominent resonances around 154, 250 and 385 Hz. A knock on a door or panel is plausible given their position about 9 cm from the front wall. The audio does not establish the surface or an opening door.</li>
+<li><strong>Other fixed points</strong> include the table-height metallic cluster J1/J2, the low sliding or creaking R1, and the four C bursts at mouth-like height. Keys or small metal objects and a chair scraping are possible explanations. The ring pair T1/T2 has attacks about 0.21 s apart. The first has a prominent component near 1,042 Hz and the second coincides with energy near 580 to 590 Hz. A two-note alert is plausible. The overlapping voice complicates pitch and duration attribution. There is no basis for naming a device.</li>
+<li><strong>U1 and U2</strong> are brief excesses above the background, most apparent after suppressing the dominant steady component. Their directions are compatible with areas where voices occur at other times. They are too weak to label as words, breaths, movements or equipment sounds with confidence.</li>
+</ul>
+<h2>Equipment and signal checks</h2>
+<p>Array.wav is a RIFF/WAVE file with a 44-byte header and 16,896,000 audio bytes. It contains 1,056,000 complete sample frames, 22.000 s at 48,000 frames/s. Each frame contains eight little-endian signed 16-bit PCM values in numerical order, 16 bytes total. I ignored surround conventions. All eight channels contain varying signals and distinct delays. There are no full-scale samples. The greatest positive value is 30,146 on 01 and the most negative is -21,482 on 01. No obvious long simultaneous loss of sound appeared in the level survey. These tests cannot rule out short losses, compression or limiting upstream.</p>
+<p>Levels below are digital dBFS with 32,768 as the reference, RMS including any offset. The quiet reference is 18.00 to 22.00 s. The last two columns give fitted relative timing terms used in the analysis, with channel 01 as reference.</p>
+<div class=wrapper><table>
+<thead>
+<tr>
+<th>Mic</th>
+<th>Supplied (X, Y, Z) m</th>
+<th>Peak</th>
+<th>Full RMS</th>
+<th>Quiet RMS</th>
+<th>Offset samples</th>
+<th>Drift samples/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>(+2.94, 2.35, -1.84)</td>
+<td>-0.72</td>
+<td>-25.43</td>
+<td>-46.34</td>
+<td>0.00</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>02</td>
+<td>(+2.94, 0.55, -1.84)</td>
+<td>-2.24</td>
+<td>-29.57</td>
+<td>-51.15</td>
+<td>-4.46</td>
+<td>+0.759</td>
+</tr>
+<tr>
+<td>03</td>
+<td>(+2.94, 2.35, +1.90)</td>
+<td>-5.12</td>
+<td>-26.27</td>
+<td>-33.95</td>
+<td>-4.65</td>
+<td>+1.070</td>
+</tr>
+<tr>
+<td>04</td>
+<td>(+2.94, 0.55, +1.90)</td>
+<td>-6.38</td>
+<td>-28.04</td>
+<td>-42.70</td>
+<td>-3.95</td>
+<td>+0.722</td>
+</tr>
+<tr>
+<td>05</td>
+<td>(-2.94, 2.35, +1.90)</td>
+<td>-6.87</td>
+<td>-27.92</td>
+<td>-49.81</td>
+<td>-5.28</td>
+<td>+0.238</td>
+</tr>
+<tr>
+<td>06</td>
+<td>(-2.94, 0.55, +1.90)</td>
+<td>-6.54</td>
+<td>-29.41</td>
+<td>-52.22</td>
+<td>-4.35</td>
+<td>-0.217</td>
+</tr>
+<tr>
+<td>07</td>
+<td>(-2.94, 2.35, -1.84)</td>
+<td>-6.86</td>
+<td>-30.37</td>
+<td>-54.88</td>
+<td>-2.86</td>
+<td>+1.138</td>
+</tr>
+<tr>
+<td>08</td>
+<td>(-2.94, 0.55, -1.84)</td>
+<td>-6.81</td>
+<td>-27.53</td>
+<td>-51.11</td>
+<td>-4.88</td>
+<td>+1.080</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Anomalies and checks on interpretation</h3>
+<ol>
+<li><strong>Persistent localized noise.</strong> The late quiet interval contains distinct lines near 118 and 236 Hz plus broadband sound. Channel 03 is about 21 dB above 07 in that interval. The fitted source is about 0.73 m from 03. Proximity explains the direction of the disparity. Sensitivity, gain and room effects are inseparable here. A fan or motor is plausible. Neither an electrical fault nor a particular machine is established.</li>
+<li><strong>Relative timing changes.</strong> Using uncorrected delays makes the background appear to move and increases fit error as time passes. Relative to 01, channel 07 drifts by roughly 25 samples over 22 s, equivalent to 0.18 m of path difference. The full span of fitted rates is about 1.36 samples/s. This is compatible with small clock differences. The file alone cannot distinguish these from processing delays or some source motion.</li>
+<li><strong>Low-frequency and baseline variation.</strong> Full-file means range from about +33 to +141 sample units. Quiet-tail means are much closer to zero. There are stronger slow excursions during some sounds, including the scrape and low impacts. Centering and band restriction reduce their influence on delay estimates. I did not use overall amplitude to infer distance or convert it to sound pressure.</li>
+<li><strong>Multiple peaks.</strong> Tonal speech, ringing, coherent background and reflections often give plausible secondary positions. Blindly choosing the largest correlation of each pair can mix sources. No consistent channel swap or polarity reversal was required to explain the broadband events. The consistency check is conditional on the supplied geometry.</li>
+</ol>
+<h2>Arrival-time analysis and multilateration</h2>
+<h3>1. Measure relative arrivals</h3>
+<p>For source point p and microphone position m_i, define d_i = ||p - m_i|| in meters. The predicted arrival difference in samples for channels i and j is</p>
+<pre><code>lag_ij(t) = (48000 / 343) * (d_i - d_j) + b_i - b_j + (q_i - q_j) * t
+</code></pre>
+<p>Positive lag means channel i receives the sound later. The unknown emission time cancels. One sample corresponds to 20.83 microseconds, or 7.15 mm of differential path. Position resolution also depends on geometry and the signal. For instance the 1.80 m vertical pairs admit at most about 252 samples of physical lag before timing offsets. The longest baseline is about 7.20 m, allowing about 1,008 samples.</p>
+<p>I removed window means, applied a Hann taper and computed FFT cross-correlations for all 28 pairs, with phase-transform weighting or partial whitening. The general survey used 115 ms windows stepped by 60 ms, 200 to 5,600 Hz and a magnitude exponent of 0.9 per channel. A 73 ms check used 280 to 3,400 Hz for low impacts and 1,600 to 5,200 Hz for the fast attacks of the ring pair. Supplemental shorter-window measurements tested overlapping events. Band selection favors timing structure over periodic low-frequency power.</p>
+<h3>2. Estimate timing corrections from the file</h3>
+<p>I estimated consistent relative microphone delays from pairwise peaks with iterative downweighting of inconsistent pairs. I regressed these delays on time in background-dominated stretches near 0.12 to 0.70, 1.24 to 2.10, 7.97 to 8.85, 15.02 to 16.34 and 17.70 to 21.96 s. The scatter about these lines was about 0.14 to 0.28 sample per non-reference channel. This supplies q under a stationary-background assumption.</p>
+<p>For b I jointly fit a common set of relative offsets and separate 3D positions to the background intercept and selected high-coherence windows near 0.95, 4.13, 5.83, 6.35, 7.25, 10.93, 11.40, 12.91 and 13.33 s. I removed each window's common delay and iterated linearized least squares. I applied the resulting time-dependent correction as a frequency-domain phase advance per channel in each window. Relative correction is identifiable more readily than absolute recording latency. The estimates are self-calibration from this recording and share errors with its position fits.</p>
+<h3>3. Locate sources and review alternatives</h3>
+<p>I searched the room on a 0.12 m grid by averaging correlation support near the predicted delays, initially allowing a 15-sample neighborhood. I retained separated candidates and narrowed the spatial steps to 0.03, 0.009 and 0.003 m while reducing lag tolerance. Near each candidate I interpolated local peaks with a parabola and iterated weighted least squares on measured minus predicted differential ranges. The grid step is a search parameter. It gives no assurance of millimeter accuracy.</p>
+<p>I reviewed successive fixes, the individual pair fits, band changes, and time-local coherence at candidate positions. This retained secondary sources during overlaps. For weak quiet events I also estimated the common background transfer vector per frequency from the tail after alignment, projected it out and examined residual short-time energy and delays. Very small negative heights on unconstrained floor refits were treated as consistent with floor contact. F rows use representative near-floor fits across bands, with height least reliable there.</p>
+<h3>4. Numerical example and internal checks</h3>
+<p>For C3 at 7.250 s, the measured <strong>01 minus 02 through 08</strong> peak delays in samples were approximately</p>
+<pre><code>raw         10.50   223.15   247.54  -221.91  -211.59  -337.80  -328.97
+corrected   11.55   226.26   248.83  -225.46  -217.51  -332.40  -326.02
+model       11.38   225.59   248.47  -226.09  -218.48  -332.95  -326.36
+</code></pre>
+<p>For example 248.83 samples corresponds to about 1.78 m greater path to 01 than to 04. The 28-pair refit gives (1.828, 1.301, 1.117) m. C4 independently returns nearly the same coordinates in a later window.</p>
+<p>As a local consistency check, the table counts pairs with normalized local peak above 0.06 and absolute fitted lag residual below two samples. The median uses all 28 absolute residuals. Peaks were sought near the candidate, so these numbers measure local agreement and can favor the selected solution. The 28 pairs share microphones and supply at most seven independent arrival differences for one source.</p>
+<div class=wrapper><table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Supporting pairs of 28</th>
+<th>Median absolute error, samples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>28</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td>S1b</td>
+<td>28</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>S2a</td>
+<td>28</td>
+<td>0.39</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>28</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>26</td>
+<td>0.63</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>18</td>
+<td>1.64</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>12</td>
+<td>2.59</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>14</td>
+<td>1.96</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>27</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>27</td>
+<td>0.37</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>13</td>
+<td>2.04</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>24</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>24</td>
+<td>0.75</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Uncertainty and limits</h2>
+<p>The radius is an <strong>estimated practical 3D allowance at the fix time</strong>, not a statistical confidence interval. I assigned it by evidence class, considering peak support, cross-window repeatability, motion, frequency sensitivity and masking. Strong stationary broadband events receive roughly 0.09 to 0.13 m, speech 0.10 to 0.15 m, masked impacts up to 0.21 m, and residual-only candidates 0.30 to 0.35 m. Confidence rates the location and event detection. A high-confidence knock location can still have an unknown physical cause. A low-confidence event could be spurious, in which case its radius cannot describe the error.</p>
+<p>Coordinates are rounded to centimeters for comparing fixes. Boundaries near S1d, S2e and S3c deserve care, especially if microphone placement differs from specification. The room walls and floor truncate physically meaningful uncertainty regions. Radii do not encompass the travel of a source through an entire segment. Vertical geometry is weaker for some sources than lateral geometry. Reflections, source extent, timing model errors, temperature-dependent sound speed, and unknown microphone response can bias several fixes together. No external reference positions, calibration impulse, measured temperature, or independent timing clock were available. A common change in propagation or a false peak can exceed the suggested radius.</p>
+<p>The interpretation is restricted to audible emissions. Speaker positions approximate the active acoustic source. They cannot establish body center, posture, intent, identity or the location of a silent person. A fixed point inferred beneath speech can be an unrelated person or object. Object labels are based on timbre, repetition and height. The file cannot establish whether sounds were physically staged, mixed or simulated.</p>
+<h2>Reproduction</h2>
+<p>The analysis uses local Python, NumPy, and the standard library. Run in the directory containing Array.wav. The scripts read channels as interleaved samples. The reviewed event list, semantic descriptions and uncertainty choices are recorded in events.py. They require human interpretation.</p>
+<div class=wrapper><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python arraystudy.py</code></td>
+<td>File checks and 100 ms level and spectral survey</td>
+</tr>
+<tr>
+<td><code>python locator.py</code></td>
+<td>Relative drift and common timing-offset fit</td>
+</tr>
+<tr>
+<td><code>python scan.py</code></td>
+<td>Coarse-to-fine spatial scan over the active portion through 18 s using the rounded calibration</td>
+</tr>
+<tr>
+<td><code>python detail.py</code></td>
+<td>Time-local coherence checks for repeated and overlapping events</td>
+</tr>
+<tr>
+<td><code>python residual.py</code></td>
+<td>Quiet-background suppression and residual energy checks</td>
+</tr>
+<tr>
+<td><code>python events.py</code></td>
+<td>Rebuild results.csv and print the event table from the reviewed record</td>
+</tr>
+<tr>
+<td><code>python verify.py</code></td>
+<td>Check row identities and times, refit positions locally, print pair diagnostics and the delay example</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full recording is included in the level and quiet-background checks. The final four seconds also serve as a reference for the persistent source. No graphics or external services are required.</p>
+</article></main></html>
