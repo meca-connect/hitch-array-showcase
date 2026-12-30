@@ -388,3 +388,15 @@ nav a[aria-current] span, .map-link svg:first-child {color: var(--red)}
   .copy p {font-size: 13px; line-height: 1.4}
   .actions {margin-top: 10px}
 }
+
+#film {grid-template-columns: 1fr; padding-block: 1.5svh}
+#movie {display: block; width: min(100%, 117.33svh); max-height: 66svh; margin: auto; aspect-ratio: 16/9; background: #111}
+#film figcaption {text-wrap: balance}
+@media (min-width:851px) and (max-width:1080px) {nav {gap: 2.5vw}}
+@media (max-width:420px) {
+  nav a {font-size: clamp(10px, 2.72vw, 12px); white-space: nowrap}
+  nav .map-link {font-size: 0}
+  nav .map-link::after {content: "3D map"; font-size: 11px}
+  nav .map-link svg:first-child {width: 15px; height: 13px}
+}
+@media (max-height:510px) and (orientation:landscape) {#movie {max-height: 57svh}}

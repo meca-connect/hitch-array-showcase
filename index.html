@@ -102,7 +102,7 @@
             <a class="primary" href="room.html"><svg class="icon"><use href="#sound"/></svg> Clean room <svg class="icon"><use href="#out"/></svg></a>
             <a href="ambient.html">Busy room <svg class="icon"><use href="#out"/></svg></a>
           </div>
-          <p class="note">Both simulations use one listening point per board. <a href="study.html">Read the study ↗</a></p>
+          <p class="note"><a href="#film">Watch the 30-second film</a> &nbsp; / &nbsp; <a href="study.html">Read the study ↗</a></p>
         </div>
         <figure class="drawing">
           <div class="plan">
@@ -112,12 +112,22 @@
           <figcaption id="pair-note" aria-live="polite">Upper board 2.35 m &nbsp; / &nbsp; Lower board 0.55 m</figcaption>
         </figure>
       </section>
+      <section id="film" aria-label="Room film" hidden>
+        <figure>
+          <video id="movie" controls playsinline preload="metadata" poster="poster.png" src="film.mp4"
+                 aria-label="Eight wall-mounted microphones locate a simulated knock">
+            <a href="film.mp4">Open the room film</a>
+          </video>
+          <figcaption>Simulated knock &nbsp; / &nbsp; Eight boards &nbsp; / &nbsp; 30 seconds</figcaption>
+        </figure>
+      </section>
     </main>
     <footer>
       <nav aria-label="Presentation">
         <a href="#overview" aria-current="step"><span>01</span>Overview</a>
         <a href="#board"><span>02</span>MVP board</a>
         <a href="#layout"><span>03</span>Layout</a>
+        <a href="#film"><span>04</span>Room film</a>
         <a href="room.html" class="map-link"><svg class="icon"><use href="#sound"/></svg>3D sound map <svg class="icon"><use href="#out"/></svg></a>
       </nav>
       <div class="stepper" hidden>

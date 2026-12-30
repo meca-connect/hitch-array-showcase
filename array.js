@@ -3,6 +3,7 @@ const tabs = [...document.querySelectorAll('nav a[href^="#"]')];
 const stepper = document.querySelector('.stepper');
 const auto = document.querySelector('#auto');
 const full = document.querySelector('#full');
+const movie = document.querySelector('#movie');
 const pairNote = document.querySelector('#pair-note');
 let current = 0;
 let timer;
@@ -65,6 +66,7 @@ for (const side of sides.querySelectorAll('button')) {
 }
 
 function show(index) {
+  if (slides[index].id !== 'film') movie.pause();
   current = index;
   slides.forEach((slide, i) => {
     slide.hidden = i !== index;
@@ -93,9 +95,15 @@ function route() {
   const hash = location.hash;
   // Preserve links from the original deck.
   if (hash === '#map') return location.replace('pcb.html#map');
-  if (hash === '#film' || hash === '#voices') return location.replace('room.html');
+  if (hash === '#voices') return location.replace('room.html');
   if (hash === '#sync') return go(2);
   show(Math.max(0, slides.findIndex(section => '#' + section.id === hash)));
+}
+
+function watchFilm() {
+  stop();
+  if (movie.ended) movie.currentTime = 0;
+  movie.play().catch(() => {}); // Native playback controls remain available.
 }
 
 function play() {
@@ -106,7 +114,7 @@ function play() {
   auto.title = 'Pause slides';
   timer = setInterval(() => {
     go(current + 1);
-    if (current === slides.length-1) stop();
+    if (slides[current].id === 'film') watchFilm();
   }, 9000);
 }
 
@@ -122,10 +130,11 @@ document.addEventListener('click', event => {
     if (index < 0) return;
     event.preventDefault();
     go(index);
+    if (item.hash === '#film') watchFilm();
   }
 }, true);
 document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target === movie) return;
   switch (e.key) {
     case 'ArrowLeft': stop(); go(current-1); break;
     case 'ArrowRight': stop(); go(current+1); break;
@@ -133,7 +142,9 @@ document.addEventListener('keydown', e => {
     case 'End': stop(); go(slides.length-1); break;
     case ' ':
       if (e.target.closest('a,button')) return;
-      play(); break;
+      if (slides[current].id === 'film') movie.paused ? watchFilm() : movie.pause();
+      else play();
+      break;
     default: return;
   }
   e.preventDefault();
@@ -149,5 +160,5 @@ if (document.fullscreenEnabled) {
   });
 }
 window.addEventListener('hashchange', () => {stop(); route()});
-window.addEventListener('pagehide', stop);
+window.addEventListener('pagehide', () => {stop(); movie.pause()});
 route();
